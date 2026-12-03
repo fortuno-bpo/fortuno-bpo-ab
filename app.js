@@ -233,8 +233,9 @@ for(const form of document.querySelectorAll('#lead-form,#popup-lead-form')){
   }
 }
      if(document.documentElement.classList.contains('framer-embed')){
-       window.parent.postMessage({type:'fortuno:open-whatsapp',url:whatsappUrl},'https://fortunogestao.com.br');
-       window.parent.postMessage({type:'fortuno:open-whatsapp',url:whatsappUrl},'https://www.fortunogestao.com.br');
+       // O embed pode não ter um listener ativo no Framer; abre diretamente como fallback confiável.
+       const whatsappWindow = window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+       if(!whatsappWindow) window.location.assign(whatsappUrl);
      }else{
        window.location.assign(whatsappUrl);
      }
