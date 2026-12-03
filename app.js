@@ -94,7 +94,7 @@ function showCase(index) {
 previousCase?.addEventListener('click', () => showCase(activeCase - 1));
 nextCase?.addEventListener('click', () => showCase(activeCase + 1));
 function startCaseAutoplay() {
-  if (!caseSlides.length || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (!caseSlides.length) return;
   window.clearInterval(caseAutoplay);
   caseAutoplay = window.setInterval(() => showCase(activeCase + 1), 6000);
 }
