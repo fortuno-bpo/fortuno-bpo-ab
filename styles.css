@@ -303,3 +303,11 @@ h2{font-size:32px}
 }
 
 #contato .form-panel > p{color:var(--muted)}
+
+
+/* Ajustes da versão AB: leitura da hero, cards e conversão */
+.ab-hero h1{font-size:clamp(2.25rem,3.8vw,4rem)}
+#inicio .eyebrow-no-line{display:none}
+.ab-service-grid .card{border:0;box-shadow:none}
+.ab-contact{background:#dce8f3}
+@media(max-width:720px){.ab-hero h1{font-size:clamp(2.2rem,10vw,3.2rem)}}
