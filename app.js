@@ -1,6 +1,10 @@
 'use strict';
 const menuButton = document.querySelector('.menu-button');
 const menu = document.querySelector('#menu');
+document.querySelectorAll('.eyebrow-no-line').forEach(eyebrow => {
+  eyebrow.textContent = eyebrow.textContent.replace(/^\s*\d+\s*\/\s*/, '').trim();
+});
+document.querySelectorAll('.hero .eyebrow-no-line').forEach(eyebrow => eyebrow.remove());
 function closeMenu(){menu.classList.remove('open');menuButton.setAttribute('aria-expanded','false');}
 menuButton.addEventListener('click',()=>{const open=menuButton.getAttribute('aria-expanded')!=='true';menuButton.setAttribute('aria-expanded',String(open));menu.classList.toggle('open',open);});
 menu.addEventListener('click',e=>{if(e.target.closest('a'))closeMenu();});
@@ -75,6 +79,7 @@ const previousCase = document.querySelector('.cases-prev');
 const nextCase = document.querySelector('.cases-next');
 const currentCase = document.querySelector('.current-case');
 let activeCase = 0;
+let caseAutoplay = null;
 function showCase(index) {
   if (!caseSlides.length) return;
   activeCase = (index + caseSlides.length) % caseSlides.length;
@@ -88,6 +93,15 @@ function showCase(index) {
 }
 previousCase?.addEventListener('click', () => showCase(activeCase - 1));
 nextCase?.addEventListener('click', () => showCase(activeCase + 1));
+function startCaseAutoplay() {
+  if (!caseSlides.length || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  window.clearInterval(caseAutoplay);
+  caseAutoplay = window.setInterval(() => showCase(activeCase + 1), 6000);
+}
+function pauseCaseAutoplay() {
+  window.clearInterval(caseAutoplay);
+  caseAutoplay = null;
+}
 if (casesCarousel) {
   let touchStart = null;
   casesCarousel.addEventListener('touchstart', event => {
@@ -100,6 +114,11 @@ if (casesCarousel) {
     if (Math.abs(deltaX) > 50 && Math.abs(deltaX) > Math.abs(deltaY)) showCase(activeCase + (deltaX < 0 ? 1 : -1));
     touchStart = null;
   }, { passive: true });
+  casesCarousel.addEventListener('mouseenter', pauseCaseAutoplay);
+  casesCarousel.addEventListener('mouseleave', startCaseAutoplay);
+  casesCarousel.addEventListener('focusin', pauseCaseAutoplay);
+  casesCarousel.addEventListener('focusout', startCaseAutoplay);
+  startCaseAutoplay();
 }
 const routineSection = document.querySelector('#antes-depois');
 const routineOrnament = document.querySelector('.routine-ornament');
