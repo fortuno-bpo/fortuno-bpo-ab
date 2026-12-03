@@ -6,5 +6,5 @@
 /* Ajustes solicitados para a versão AB */
 .ab-hero h1{font-size:clamp(2.25rem,3.8vw,4rem)}
 .ab-service-grid .card{border:0;box-shadow:none}
-.ab-contact{background:#dce8f3}
+.ab-contact{background:#1d364e}
 @media(max-width:720px){.ab-hero h1{font-size:clamp(2.2rem,10vw,3.2rem)}}
