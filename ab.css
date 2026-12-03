@@ -8,3 +8,7 @@
 .ab-service-grid .card{border:0;box-shadow:none}
 .ab-contact{background:#1d364e}
 @media(max-width:720px){.ab-hero h1{font-size:clamp(2.2rem,10vw,3.2rem)}}
+
+/* Remove grid/card borders also when the embed applies base .cards styles */
+.ab-solution .ab-service-grid{border:0!important}
+.ab-solution .ab-service-grid .card{border:0!important;box-shadow:none!important}
