@@ -64,7 +64,7 @@ h2{font-size:32px}
 .whatsapp-float svg{width:31px;height:31px;display:block}
 .whatsapp-float:focus-visible{outline:3px solid var(--sand);outline-offset:4px}
 .whatsapp-float{border:0;cursor:pointer}
-.framer-embed .whatsapp-float{display:none}
+.framer-embed .whatsapp-float{display:none!important}
 .lead-dialog{width:min(460px,calc(100% - 32px));max-height:min(90dvh,760px);padding:36px;border-radius:16px;box-shadow:0 30px 80px #0b234760}
 .lead-dialog .eyebrow-no-line{margin-bottom:8px;padding-bottom:0}
 .lead-dialog h2{margin:0 0 12px}
