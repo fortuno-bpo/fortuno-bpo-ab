@@ -22,3 +22,6 @@
 .ab-solution-note,
 .ab-contact .section-heading>p:not(.eyebrow-no-line),
 .ab-contact .form-panel>p:first-of-type{font-size:18px;line-height:1.65}
+
+/* Rodapé com tipografia de 16px */
+.footer p,.footer a,.footer address,.footer strong,.footer-bottom{font-size:16px}
