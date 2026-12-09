@@ -12,3 +12,13 @@
 /* Remove grid/card borders also when the embed applies base .cards styles */
 .ab-solution .ab-service-grid{border:0!important}
 .ab-solution .ab-service-grid .card{border:0!important;box-shadow:none!important}
+
+/* Texto corrido ampliado para melhor leitura */
+.ab-hero .intro,
+.results-section .section-heading>p:not(.eyebrow-no-line),
+.result-card p,
+.ab-solution .section-heading>p:not(.eyebrow-no-line),
+.ab-solution .card p,
+.ab-solution-note,
+.ab-contact .section-heading>p:not(.eyebrow-no-line),
+.ab-contact .form-panel>p:first-of-type{font-size:18px;line-height:1.65}
