@@ -25,3 +25,14 @@
 
 /* Rodapé com tipografia de 16px */
 .footer p,.footer a,.footer address,.footer strong,.footer-bottom{font-size:16px}
+
+/* Tipografia do rodapé: 16px em todos os textos */
+.footer .footer-brand p,
+.footer .footer-description,
+.footer nav strong,
+.footer nav a,
+.footer-contact strong,
+.footer-contact a,
+.footer-contact address,
+.footer-contact .privacy-trigger,
+.footer-bottom{font-size:16px!important;line-height:1.6}
